@@ -1,0 +1,76 @@
+# ============================================================
+# QUANT DASHBOARD - PYTHON DEPENDENCIES
+# ============================================================
+#
+# WHY EACH LIBRARY IS CHOSEN:
+#
+# --- WEB FRAMEWORK ---
+# fastapi: Async-first, Pydantic-native, OpenAPI auto-docs,
+#          native WebSocket support. Outperforms Flask by 3-5x
+#          on async workloads. Essential for our real-time streaming.
+# uvicorn: ASGI server (vs WSGI for Flask). Required for FastAPI
+#          to run async websockets without blocking.
+# websockets: Pure Python WS client for Binance stream connection.
+#             More control than aiohttp for custom reconnect logic.
+#
+# --- DATABASE ---
+# SQLAlchemy: ORM with async support via asyncpg. Gives us
+#             schema-as-code + migrations without raw SQL sprawl.
+# asyncpg: Fastest async PostgreSQL driver (3x faster than psycopg2
+#          because it uses binary protocol, not text protocol).
+# aiosqlite: SQLite async driver for LOCAL DEV without PostgreSQL.
+#            This means the app runs with zero external services.
+# alembic: Schema migrations. If we change the DB schema,
+#          alembic handles versioned upgrades safely.
+#
+# --- DATA SCIENCE / QUANTITATIVE ANALYTICS ---
+# pandas: Rolling windows, resampling (1s/1m/5m OHLCV),
+#         time-indexed DataFrames. The industry standard.
+# numpy: Vectorized math for spread/z-score calculations.
+# scipy: OLS regression (scipy.stats.linregress) and
+#        Huber robust regression via scipy.stats.
+# statsmodels: ADF test (adfuller), Engle-Granger cointegration.
+#              No alternative - this is THE library for these tests.
+#
+# --- ASYNC / CONCURRENCY ---
+# anyio: Async task groups. Lets us run ingestion + analytics
+#        + API all in one process without threads.
+# httpx: Async HTTP client for Binance REST API calls
+#        (historical data, exchange info).
+#
+# --- DATA VALIDATION ---
+# pydantic: Runtime type checking for all our API request/response
+#           models. Integrated with FastAPI automatically.
+# pydantic-settings: Loads config from .env files with validation.
+#
+# --- UTILITIES ---
+# python-multipart: Required by FastAPI for file upload (CSV OHLC).
+# python-dateutil: Flexible datetime parsing for user-supplied data.
+# pytz: Timezone handling for TIMESTAMPTZ columns.
+# loguru: Structured logging with colors, rotation, levels.
+#         Far cleaner than Python's stdlib logging module.
+# aiofiles: Async file I/O for CSV export without blocking the loop.
+# orjson: 10x faster JSON serialization than stdlib json.
+#         Critical for high-frequency WebSocket streaming.
+
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+websockets>=12.0
+SQLAlchemy[asyncio]>=2.0.30
+asyncpg>=0.29.0
+aiosqlite>=0.20.0
+alembic>=1.13.1
+pandas>=2.2.2
+numpy>=1.26.4
+scipy>=1.13.0
+statsmodels>=0.14.2
+anyio>=4.4.0
+httpx>=0.27.0
+pydantic>=2.7.1
+pydantic-settings>=2.2.1
+python-multipart>=0.0.9
+python-dateutil>=2.9.0
+pytz>=2024.1
+loguru>=0.7.2
+aiofiles>=23.2.1
+orjson>=3.10.3

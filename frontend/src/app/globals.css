@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  /* ── Surfaces ── */
+  --bg: #151517;
+  --bg-elevated: #1d1d20;
+  --bg-card: #232326;
+  --bg-card-hover: #28282c;
+  --border: #34343a;
+  --border-soft: #2a2a2e;
+
+  /* ── Text ── */
+  --text-primary: #f3f1ee;
+  --text-secondary: #a8a8ac;
+  --text-muted: #6f6f76;
+
+  /* ── Brand: Orange ── */
+  --orange: #ff7a30;
+  --orange-bright: #ffa94d;
+  --orange-dim: #c25e22;
+  --orange-wash: rgba(255, 122, 48, 0.12);
+
+  /* ── Gray accents ── */
+  --gray-blue: #5a5f66;
+  --gray-blue-bright: #8b919b;
+
+  /* ── Status ── */
+  --positive: #ffa94d;
+  --negative: #6b7280;
+  --danger: #e85d4a;
+
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-display), -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 122, 48, 0.07), transparent),
+    var(--bg);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-blue); }
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-bright);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--orange-bright);
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulse-dot.offline { background: var(--gray-blue); }
+.pulse-dot.offline::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after { animation: none; }
+}
+
+.tnum {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+}
+
+.card-accent {
+  position: relative;
+  overflow: hidden;
+}
+.card-accent::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), transparent 70%);
+}
