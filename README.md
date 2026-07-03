@@ -117,9 +117,6 @@ Binance WebSocket Stream
 
 ---
 
-## API Reference
-
-
 
 ## Quantitative Methodology
 
