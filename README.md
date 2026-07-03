@@ -119,58 +119,7 @@ Binance WebSocket Stream
 
 ## API Reference
 
-### Data Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/health` | System status, uptime, ingestion stats |
-| GET | `/api/symbols` | Available symbols + latest prices |
-| GET | `/api/bars?symbol=BTCUSDT&timeframe=1m` | OHLCV bar data |
-| GET | `/api/ticker?symbol=BTCUSDT` | Latest single price |
-| GET | `/api/live` | Current analytics for all pairs (REST polling) |
-
-### Analytics Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/analytics?symbol_a=BTC&symbol_b=ETH&timeframe=1m&window=30` | Full pair analytics |
-| GET | `/api/analytics/history` | Historical analytics time-series |
-| POST | `/api/analytics/adf` | On-demand ADF stationarity test |
-| POST | `/api/analytics/cointegration` | Engle-Granger cointegration test |
-| POST | `/api/analytics/backtest` | Mini mean-reversion backtest |
-
-### Alert Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/alerts` | List all alert configs |
-| POST | `/api/alerts` | Create alert (metric, condition, threshold) |
-| PUT | `/api/alerts/{id}` | Update alert |
-| DELETE | `/api/alerts/{id}` | Delete alert |
-
-### Import/Export
-
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | `/api/upload-ohlc?symbol=BTC&timeframe=1m` | Upload CSV OHLC data |
-| GET | `/api/export?symbol_a=BTC&symbol_b=ETH` | Download analytics as CSV |
-
-### WebSocket
-
-```
-ws://localhost:8000/ws/live
-```
-
-**Messages received from server:**
-
-```json
-{"type": "snapshot",   "prices": {"BTCUSDT": 67000.0, ...}}
-{"type": "analytics",  "symbol_a": "BTCUSDT", "symbol_b": "ETHUSDT", "zscore": 1.42, ...}
-{"type": "alert",      "alert_name": "Z > 2", "current_value": 2.14, ...}
-{"type": "ping",       "timestamp": "2024-..."}
-```
-
----
 
 ## Quantitative Methodology
 
@@ -261,27 +210,7 @@ DEFAULT_ROLLING_WINDOW=30
 ZSCORE_ALERT_THRESHOLD=2.0
 ```
 
----
 
-## AI Usage Transparency
-
-This project was built with assistance from Claude (Anthropic):
-
-**Prompts used:**
-1. "Design a three-tier real-time architecture for Binance tick ingestion with FastAPI backend and Next.js frontend"
-2. "Implement async SQLAlchemy models for tick_data and resampled_bars with proper indexing strategy"
-3. "Write a Kalman Filter for dynamic hedge ratio estimation with clear mathematical comments"
-4. "How should I structure the hot path vs cold path for sub-500ms WebSocket latency?"
-5. "Implement the Augmented Dickey-Fuller test wrapper with proper lag selection and p-value interpretation"
-
-**What AI helped with:** Boilerplate structuring, mathematical docstrings,
-SQLAlchemy async patterns, FastAPI lifespan syntax.
-
-**What was designed manually:** Architecture decisions (hot/cold path split,
-StateStore pattern, batch insert strategy), database schema design, alert
-rising-edge detection, the choice of Kalman Filter delta parameter.
-
----
 
 ## Extending the System
 
